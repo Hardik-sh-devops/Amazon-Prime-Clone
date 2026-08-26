@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
       - name: honey-container
-        image: 782968044226.dkr.ecr.ap-southeast-1.amazonaws.com/amazon-prime:latest
+        image: 782968044226.dkr.ecr.ap-southeast-1.amazonaws.com/amazon-prime
         ports:
         - containerPort: 3000
 ...
