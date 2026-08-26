@@ -5,6 +5,7 @@ import HeaderCategoryLi from "./HeaderCategoryLi";
 import Languages from "./Languages";
 
 function Header() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isEmpty, setIsEmpty] = useState(true);
   function handleChange(event) {
     if (event.target.value === "") {
@@ -272,64 +273,80 @@ function Header() {
               <div className="header-nav-profile-div">
                 <ol className="header-nav-profile-ol">
                   <li className="header-nav-profile-li">
-                    <label className="header-nav-profile-li-label">
-                      <div className="header-nav-profile-li-label-div">
-                        <span className="header-nav-profile-li-label-div-span-1">
-                          Nikhil
-                        </span>
-                        <span className="header-nav-profile-li-label-div-span-2"></span>
-                      </div>
-                    </label>
-                    <div className="qwert">
-                      <div className="qwert-div">
-                        <label className="qwert-label">Your Account</label>
-                        <ul className="header-nav-profileinfo-ul">
-                          <li className="header-nav-profileinfo-ul-li">
-                            <a href="">Help</a>
-                          </li>
-                          <li className="header-nav-profileinfo-ul-li">
-                            <a href="">Watch Anywhere</a>
-                          </li>
-                          <li className="header-nav-profileinfo-ul-li">
-                            <a href="">Account & Settings</a>
-                          </li>
-                          <li className="header-nav-profileinfo-ul-li">
-                            <a href="">Prime Benefits</a>
-                          </li>
-                          <li className="header-nav-profileinfo-ul-li">
-                            <a href="">Sign out</a>
-                          </li>
-                        </ul>
-                      </div>
-                      <div className="qwert-div">
-                        <label className="qwert-label">Profiles</label>
-                        <ul className="header-nav-profileinfo-ul">
-                          <li className="header-nav-profileinfo-ul-li">
-                            <a href="">Profile A</a>
-                          </li>
-                          <li className="header-nav-profileinfo-ul-li">
-                            <a href="">Profile B</a>
-                          </li>
-                          <li className="header-nav-profileinfo-ul-li">
-                            <a href="">Profile C</a>
-                          </li>
-                          <li className="header-nav-profileinfo-ul-li add-button">
-                            <a href="">
-                              <span className="header-nav-add-profile-span-1"></span>
-                              <span className="header-nav-add-profile-span-2">
-                                Add new
-                              </span>
-                            </a>
-                          </li>
-                          <li className="header-nav-profileinfo-ul-li">
-                            <a href="">Manage profiles</a>
-                          </li>
-                          <li className="header-nav-profileinfo-ul-li">
-                            <a href="">Learn more</a>
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
+                    {isLoggedIn ? (
+                      <>
+                        <label className="header-nav-profile-li-label">
+                          <div className="header-nav-profile-li-label-div">
+                            <span className="header-nav-profile-li-label-div-span-1">
+                              Harshal
+                            </span>
+                            <span className="header-nav-profile-li-label-div-span-2"></span>
+                          </div>
+                        </label>
+                        <div className="qwert">
+                          <div className="qwert-div">
+                            <label className="qwert-label">Your Account</label>
+                            <ul className="header-nav-profileinfo-ul">
+                              <li className="header-nav-profileinfo-ul-li">
+                                <a href="#/">Help</a>
+                              </li>
+                              <li className="header-nav-profileinfo-ul-li">
+                                <a href="#/">Watch Anywhere</a>
+                              </li>
+                              <li className="header-nav-profileinfo-ul-li">
+                                <a href="#/">Account & Settings</a>
+                              </li>
+                              <li className="header-nav-profileinfo-ul-li">
+                                <a href="#/">Prime Benefits</a>
+                              </li>
+                              <li className="header-nav-profileinfo-ul-li">
+                                <a href="#/" onClick={(e) => { e.preventDefault(); setIsLoggedIn(false); }}>Sign out</a>
+                              </li>
+                            </ul>
+                          </div>
+                          <div className="qwert-div">
+                            <label className="qwert-label">Profiles</label>
+                            <ul className="header-nav-profileinfo-ul">
+                              <li className="header-nav-profileinfo-ul-li">
+                                <a href="#/">Profile A</a>
+                              </li>
+                              <li className="header-nav-profileinfo-ul-li">
+                                <a href="#/">Profile B</a>
+                              </li>
+                              <li className="header-nav-profileinfo-ul-li">
+                                <a href="#/">Profile C</a>
+                              </li>
+                              <li className="header-nav-profileinfo-ul-li add-button">
+                                <a href="#/">
+                                  <span className="header-nav-add-profile-span-1"></span>
+                                  <span className="header-nav-add-profile-span-2">
+                                    Add new
+                                  </span>
+                                </a>
+                              </li>
+                              <li className="header-nav-profileinfo-ul-li">
+                                <a href="#/">Manage profiles</a>
+                              </li>
+                              <li className="header-nav-profileinfo-ul-li">
+                                <a href="#/">Learn more</a>
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      </>
+                    ) : (
+                      <label 
+                        className="header-nav-profile-li-label" 
+                        onClick={(e) => { e.preventDefault(); setIsLoggedIn(true); }}
+                        style={{cursor: 'pointer'}}
+                      >
+                        <div className="header-nav-profile-li-label-div">
+                          <span className="header-nav-profile-li-label-div-span-1" style={{color: 'white', paddingRight: '20px', fontWeight: 'bold'}}>
+                            Sign In
+                          </span>
+                        </div>
+                      </label>
+                    )}
                   </li>
                 </ol>
               </div>
